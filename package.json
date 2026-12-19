@@ -23,7 +23,8 @@
     "rehearse": "npm run demo && npm run posters && npm run review",
     "build": "cf build",
     "dev": "cf dev",
-    "deploy": "cf deploy"
+    "deploy": "cf deploy",
+    "test:worker": "npm run build && node eval/worker-smoke.mjs"
   },
   "dependencies": {
     "@google/design.md": "^0.5.0",
@@ -38,6 +39,7 @@
     "@cloudflare/workers-types": "^5.20261217.1",
     "@types/node": "^26.6.12",
     "cf": "^1.2.0",
+    "miniflare": "^5.20261216.0",
     "prettier": "^3.10.3",
     "typescript": "^7.1.2",
     "vite": "^8.4.4"

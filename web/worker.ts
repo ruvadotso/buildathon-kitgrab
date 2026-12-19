@@ -70,7 +70,7 @@ async function compose(
           Authorization: "Bearer " + key,
           "Content-Type": "application/json",
         },
-        redirect: "error",
+        redirect: "manual",
         signal: AbortSignal.timeout(23000),
         body: JSON.stringify({
           model: routes.compose,
