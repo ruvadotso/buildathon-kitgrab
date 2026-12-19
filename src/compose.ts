@@ -11,6 +11,38 @@ const palette = z.object({
   "on-surface": hex,
   accent: hex,
 });
+const face = z.object({
+  fontFamily: z.string(),
+  fontSize: z.string(),
+  fontWeight: z.number(),
+  lineHeight: z.string(),
+});
+const evidenceSchema = z.object({
+  name: z.string(),
+  url: z.string(),
+  logo: z.string().optional(),
+  headline: z.string(),
+  cta: z.string(),
+  copy: z.string(),
+  spacing: z.array(z.number().nonnegative()).max(16),
+  radius: z.number().nonnegative(),
+  typography: z.object({ headline: face, body: face, label: face }),
+  colors: z
+    .array(z.object({ hex, area: z.number(), uses: z.array(z.string()) }))
+    .max(24),
+  palette,
+});
+export async function restore(path: string) {
+  const raw = JSON.parse(await readFile(path, "utf8"));
+  const candidates = evidenceSchema.parse(raw.capture);
+  const shot = Buffer.from(z.string().base64().parse(raw.jpeg), "base64");
+  if (
+    !shot.length ||
+    createHash("sha256").update(shot).digest("hex") !== raw.imageId
+  )
+    throw Error("Missing or mismatched screenshot.");
+  return { candidates, shot };
+}
 const sentence = z.string().trim().min(4).max(500);
 const draft = z.object({ palette, voice: sentence, guidance: sentence });
 const review = z.object({ palette, verification: sentence });
@@ -33,7 +65,7 @@ export async function compose(
     ? await readFile(
         new URL("../fixtures/" + fixture + ".html", import.meta.url),
       )
-    : JSON.stringify(c);
+    : JSON.stringify(evidenceSchema.parse(c));
   const id = createHash("sha256").update(evidence).digest("hex");
   const local: Kit = {
     ...c,
@@ -90,6 +122,11 @@ export async function compose(
   return {
     kit: { ...c, ...record.draft, ...record.review },
     mode: live ? "Nexus Auto" : "Replay · " + record.origin,
-    record,
+    record: {
+      ...record,
+      capture: c,
+      jpeg: shot.toString("base64"),
+      imageId: createHash("sha256").update(shot).digest("hex"),
+    },
   };
 }

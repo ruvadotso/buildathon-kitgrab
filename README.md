@@ -37,14 +37,14 @@ Use a separate output directory for each run. Existing files with matching names
 ~~~sh
 # With both environment variables already injected by your secret manager
 node bin/kitgrab.js demo:field --live -o out/live
-node bin/kitgrab.js demo:field --replay out/live/recording.json -o out/replayed
+node bin/kitgrab.js saved --replay out/live/recording.json -o out/replayed
 node bin/onbrand-check.js out/posters/fault-5.png --brand out/live/DESIGN.md --live -o out/vision
 ~~~
 
 - The [Chat Completions endpoint](https://docs.fireworks.ai/nexus/apis-and-sdks) receives `model: auto`, `max_tokens: 8000`, streaming and usage reporting. No extra provider credentials are forwarded. Check account-level provider connections before selecting the competition model category.
 - Each stage gets 90 seconds and one retry only for empty or schema-invalid completed output. Network, quota and HTTP failures stop the run. Two stages cost at most four attempts. The onbrand-check explanation runs only when a check fails.
 - A per-checkout ledger in `.kitgrab/calls/` reserves each attempt before sending, including retries. It caps this checkout at 200 attempts. Keep the ledger intact and use one checkout. Each entry records stage, backend returned by Auto, first content or reasoning delta time, total milliseconds, available token counts and status. Interrupted reservations count. No prompts, images or keys enter this ledger.
-- Successful live extraction saves validated model outputs in `recording.json`. Replay labels its source and makes zero model calls. It reopens the page, so use a bundled demo for offline playback. The source fingerprint must match. `npm run replay` uses an explicitly **simulated** Fieldwork response for testing. It is unsuitable as evidence of Nexus usage.
+- Successful live extraction saves model outputs, captured text, tokens and screenshot in `recording.json`. Treat the recording as sensitive. Use `saved --replay` to work entirely offline from that file. Passing a URL or demo name instead recaptures the page and checks the source fingerprint. Both label replay and make zero model calls. `npm run replay` uses an explicitly **simulated** Fieldwork response for testing. It is unsuitable as evidence of Nexus usage.
 
 ## Check a design
 

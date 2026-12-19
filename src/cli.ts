@@ -3,7 +3,7 @@ import { save } from "./storage.ts";
 import { join } from "node:path";
 import { lint } from "@google/design.md/linter";
 import { capture } from "./capture.ts";
-import { compose } from "./compose.ts";
+import { compose, restore } from "./compose.ts";
 import { design } from "./design.ts";
 import { preview } from "./preview.ts";
 import { confirmPass } from "./nexus.ts";
@@ -26,7 +26,7 @@ export async function main(args: string[]) {
   if (checking) p.shift();
   if (v.help || p.length !== 1) {
     console.log(
-      "kitgrab <public-url | demo:field | demo:orbit | demo:press> [-o out/kit] [--live | --replay recording.json]\nkitgrab onbrand-check <image> --brand DESIGN.md [--boxes regions.json] [-o out/check] [--live]",
+      "kitgrab <public-url | saved | demo:field | demo:orbit | demo:press> [-o out/kit] [--live | --replay recording.json]\nkitgrab onbrand-check <image> --brand DESIGN.md [--boxes regions.json] [-o out/check] [--live]",
     );
     if (!v.help) process.exitCode = 1;
     return;
@@ -45,8 +45,17 @@ export async function main(args: string[]) {
   if (v.brand) throw Error("--brand applies to onbrand-check only.");
   const start = performance.now();
   const metrics: Metric[] = [];
-  console.log("01   Capturing one page at 1440 × 900 …");
-  const { candidates, shot } = await capture(p[0]);
+  const saved = p[0] === "saved";
+  if (saved && !v.replay)
+    throw Error("Use saved with --replay recording.json.");
+  console.log(
+    saved
+      ? "01   Loading saved capture …"
+      : "01   Capturing one page at 1440 × 900 …",
+  );
+  const { candidates, shot } = saved
+    ? await restore(v.replay!)
+    : await capture(p[0]);
   console.log(
     "02  ",
     candidates.colors.length,
