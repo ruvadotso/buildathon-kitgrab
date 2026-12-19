@@ -27,7 +27,14 @@ export async function compose(
   live: boolean,
   replay?: string,
 ) {
-  const id = createHash("sha256").update(JSON.stringify(c)).digest("hex");
+  // Bind bundled replays to the page source. Font metrics vary by OS.
+  const fixture = /^demo:(field|press|orbit)$/.exec(c.url)?.[1];
+  const evidence = fixture
+    ? await readFile(
+        new URL("../fixtures/" + fixture + ".html", import.meta.url),
+      )
+    : JSON.stringify(c);
+  const id = createHash("sha256").update(evidence).digest("hex");
   const local: Kit = {
     ...c,
     voice: c.headline

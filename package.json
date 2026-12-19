@@ -17,7 +17,10 @@
     "test": "node --test test/*.test.ts",
     "eval": "node eval/run.ts",
     "demo": "node bin/kitgrab.js demo:field -o out/field",
-    "replay": "node bin/kitgrab.js demo:field --replay fixtures/field.simulated.json -o out/replay"
+    "replay": "node bin/kitgrab.js demo:field --replay fixtures/field.simulated.json -o out/replay",
+    "posters": "node eval/posters.ts",
+    "review": "node bin/onbrand-check.js out/posters/fault-5.png --brand out/field/DESIGN.md --boxes out/posters/regions.json -o out/review",
+    "rehearse": "npm run demo && npm run posters && npm run review"
   },
   "dependencies": {
     "@google/design.md": "^0.5.0",

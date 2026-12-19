@@ -7,11 +7,13 @@ import type { Palette } from "../src/types.ts";
 let browser: Browser;
 let page: Page;
 before(async () => {
-  browser = await chromium.launch({
-    channel: "chrome",
-    headless: true,
-    chromiumSandbox: true,
-  });
+  browser = await chromium
+    .launch({
+      channel: "chrome",
+      headless: true,
+      chromiumSandbox: true,
+    })
+    .catch(() => chromium.launch({ chromiumSandbox: true }));
   page = await browser.newPage({
     viewport: { width: 1440, height: 900 },
     offline: true,

@@ -1,0 +1,63 @@
+{
+  "mode": "Local measurements",
+  "summary": "2 failed · 1 passed · 5 unscored",
+  "rows": [
+    {
+      "name": "Off-palette area",
+      "pass": false,
+      "evidence": "15.81% exceeds ΔE76 12 from the nearest swatch. Budget ≤ 10%.",
+      "fix": "Replace large off-palette fills with brand swatches."
+    },
+    {
+      "name": "Saturated area",
+      "pass": true,
+      "evidence": "17.79% has HSV saturation ≥ 60%. Budget ≤ 30%.",
+      "fix": ""
+    },
+    {
+      "name": "Estimated text contrast",
+      "pass": false,
+      "evidence": "Lowest estimate 1.41:1 in box 1 (1 checked). WCAG target 4.5:1.",
+      "fix": "Increase the contrast between text and background in box 1."
+    },
+    {
+      "name": "Font match",
+      "pass": null,
+      "evidence": "Vision review is off.",
+      "fix": ""
+    },
+    {
+      "name": "CTA width",
+      "pass": null,
+      "evidence": "Vision review is off.",
+      "fix": ""
+    },
+    {
+      "name": "Complete cards",
+      "pass": null,
+      "evidence": "Vision review is off.",
+      "fix": ""
+    },
+    {
+      "name": "Logo visible",
+      "pass": null,
+      "evidence": "Vision review is off.",
+      "fix": ""
+    },
+    {
+      "name": "Images intact",
+      "pass": null,
+      "evidence": "Vision review is off.",
+      "fix": ""
+    }
+  ],
+  "boxes": [
+    {
+      "x": 0.053,
+      "y": 0.32,
+      "width": 0.51,
+      "height": 0.17
+    }
+  ],
+  "metrics": []
+}

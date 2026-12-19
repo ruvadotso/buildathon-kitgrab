@@ -79,6 +79,12 @@ export async function check(
     .png()
     .toBuffer();
   const data = "data:image/png;base64," + image.toString("base64");
+  const supplied = boxFile
+    ? z
+        .array(region)
+        .max(12)
+        .parse(JSON.parse(await readFile(boxFile, "utf8")))
+    : undefined;
   const metrics: Metric[] = [];
   const result = live
     ? await ask(
@@ -93,12 +99,7 @@ export async function check(
         data,
       )
     : undefined;
-  const boxes = boxFile
-    ? z
-        .array(region)
-        .max(12)
-        .parse(JSON.parse(await readFile(boxFile, "utf8")))
-    : (result?.boxes ?? []);
+  const boxes = supplied ?? result?.boxes ?? [];
   const measured = await measure(image, Object.values(b.colors), boxes);
   const rows: Row[] = [
     ...measured,
@@ -138,16 +139,16 @@ export async function check(
     " unscored";
   const status = (r: Row) =>
     r.pass === null ? "Unscored" : r.pass ? "Pass" : "Fail";
-  const html = `<!doctype html><html lang="en">${policy}<title>Brand review · ${esc(b.name)}</title><style>${base}article{padding:12px 0;border-top:1px solid #0002}article b{font-size:18px}article p{font-size:14px}.Fail{color:#ae280d}.Pass{color:#006447}figure{margin:0;position:relative}figure i{position:absolute;outline:2px solid #ff5126;color:black;font:12px monospace}figure span{background:#fff}</style><header><b>kitgrab</b><small>onbrand-check · ${mode}</small><a href="report.json" download>↓ report.json</a></header><h1>${esc(b.name)}</h1><section class="pair"><div><h2>${summary}</h2><figure><img src="${data}" alt="Design under review">${boxes.map((r, i) => `<i style="left:${100 * r.x}%;top:${100 * r.y}%;width:${100 * r.width}%;height:${100 * r.height}%"><span>${i + 1}</span></i>`).join("")}</figure><p>${Object.values(
-    b.colors,
-  )
+  const html = `<!doctype html><html lang="en">${policy}<title>Brand review · ${esc(b.name)}</title><style>${base}article{padding:12px 0;border-top:1px solid #0002}article b{font-size:18px}article p{font-size:14px}.Fail{color:#ae280d}.Pass{color:#006447}figure{margin:0;position:relative}figure i{position:absolute;outline:2px solid #ff5126;color:black;font:12px monospace}figure span{background:#fff}</style><header><b>kitgrab</b><small>onbrand-check · ${mode}</small><a href="report.json" download>↓ report.json</a></header><h1>${esc(b.name)}</h1><section class="pair"><div><h2>${summary}</h2><figure><img src="${data}" alt="Design under review">${boxes.map((r, i) => `<i style="left:${100 * r.x}%;top:${100 * r.y}%;width:${100 * r.width}%;height:${100 * r.height}%"><span>${i + 1}</span></i>`).join("")}</figure><p>${[
+    ...new Set(Object.values(b.colors)),
+  ]
     .map(
       (c) =>
         `<code style="border-left:16px solid ${c};padding:0 12px 0 4px">${c}</code>`,
     )
     .join(
       " ",
-    )}</p><p>Contrast is an estimate. Vision confidence is uncalibrated.</p>${metrics.map((m) => `<p><code>${esc(m.stage)} · ${esc(m.backend)} · ${m.totalMs} ms</code></p>`).join("")}</div><div>${rows.map((r) => `<article><div class="row"><b>${esc(r.name)}</b><small class="${status(r)}">${status(r)} ${r.confidence === undefined || r.pass === null ? "" : " · " + Math.round(r.confidence * 100) + "%"}</small></div><p>${esc(r.evidence)}</p>${r.fix && r.pass !== true ? "<p><strong>Try </strong>" + esc(r.fix) + "</p>" : ""}</article>`).join("")}</div></section></html>`;
+    )}</p><p>Contrast is an estimate. Vision confidence is uncalibrated.</p>${metrics.map((m) => `<p><code>${esc(m.stage)} · ${esc(m.backend)} · ${m.totalMs} ms</code></p>`).join("")}</div><div>${rows.map((r) => `<article><div class="row"><b>${esc(r.name)}</b><small class="${status(r)}">${status(r)} ${r.confidence === undefined || r.pass === null ? "" : " · " + Math.round(r.confidence * 100) + "%"}</small></div><p>${esc(r.evidence)}</p>${r.fix && r.pass !== true ? "<p><strong>Suggested fix</strong><br>" + esc(r.fix) + "</p>" : ""}</article>`).join("")}</div></section></html>`;
   await save(dir, {
     "report.json": JSON.stringify(
       { mode, summary, rows, boxes, metrics },
