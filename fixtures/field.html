@@ -1,0 +1,150 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:site_name" content="Fieldwork">
+<title>Fieldwork | Botanical print workshops</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; background: #faf5e6; color: #153f30; font: 18px/1.5 'Avenir Next', 'Trebuchet MS', sans-serif }
+  .page { max-width: 1600px; margin: auto; padding: 0 5.6vw; min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto }
+  header, footer, .brand, button, .tag { display: flex; align-items: center }
+  header, footer { justify-content: space-between; padding: 24px 0; border-bottom: 1px solid }
+  .brand { font: bold 42px/1 Georgia, serif; letter-spacing: -.07em; gap: 12px }
+  .tag, small { font: bold 13px/1.4 'Courier New', monospace; text-transform: uppercase; letter-spacing: .1em }
+  header span { font: italic 22px Georgia, serif }
+  .tag { gap: 12px }
+  .tag::before { content: ''; width: 10px; height: 10px; border-radius: 50%; background: #ea5725 }
+  main { display: grid; grid-template-columns: 51% 49%; align-items: center; padding: 32px 0 }
+  h1 { font: 400 min(8.7vw, 140px)/.94 'Times New Roman', serif; letter-spacing: -.065em; margin: 32px 0 }
+  em { color: #c84216 }
+  p { max-width: 465px; margin: 0 0 36px; font-size: 20px; line-height: 1.55 }
+  button { padding: 18px 26px; gap: 28px; background: #153f30; color: #faf5e6; border: none; border-radius: 48px; font: 600 17px/1.5 'Avenir Next', 'Trebuchet MS', sans-serif; cursor: pointer }
+  button:hover { background: #275e46 }
+  .print { width: 100%; height: min(70vh, 49vw); min-height: 480px }
+  footer { border-top: 1px solid; border-bottom: none; gap: 20px; flex-wrap: wrap }
+  footer div { display: grid; gap: 6px; font: 23px Georgia, serif }
+  footer i { color: #c84216; font: 32px Georgia, serif }
+  [popover] { background: #faf5e6; color: inherit; max-width: min(460px, 90vw); padding: 32px; border: 1px solid; border-radius: 24px }
+  [popover]::backdrop { background: #153f3055 }
+  @media (max-width: 900px) {
+    header span, footer i { display: none }
+    main { grid-template-columns: 1fr; gap: 32px }
+    h1 { font-size: 15vw }
+    .print { height: auto; min-height: 0 }
+    .brand { font-size: 30px }
+    header .tag { max-width: 100px; font-size: 11px }
+    header .tag::before { flex-shrink: 0 }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="brand">
+      <svg aria-label="Fieldwork logo" role="img" width="44" height="44" viewBox="-22 -22 44 44" fill="#153f30" xmlns="http://www.w3.org/2000/svg">
+        <ellipse cy="-11" ry="10" rx="5" transform="rotate(0)"/><ellipse cy="-11" ry="10" rx="5" transform="rotate(45)"/><ellipse cy="-11" ry="10" rx="5" transform="rotate(90)"/><ellipse cy="-11" ry="10" rx="5" transform="rotate(135)"/><ellipse cy="-11" ry="10" rx="5" transform="rotate(180)"/><ellipse cy="-11" ry="10" rx="5" transform="rotate(225)"/><ellipse cy="-11" ry="10" rx="5" transform="rotate(270)"/><ellipse cy="-11" ry="10" rx="5" transform="rotate(315)"/>
+        <circle r="6" fill="#faf5e6"/><circle r="4" fill="#ea5725"/>
+      </svg>
+      Fieldwork
+    </div>
+    <span>Botanical print studio</span>
+    <div class="tag">Bookings open</div>
+  </header>
+  <main>
+    <section>
+      <small>Workshop 03 &nbsp; / &nbsp; Summer series</small>
+      <h1>Print with<br> <em>wildflowers.</em></h1>
+      <p>Gather petals from our garden, mix your own inks and pull a set of botanical prints by hand. We’ll show you how, one stem at a time.</p>
+      <button popovertarget="visit">Plan your visit
+        <svg width="32" height="20" viewBox="0 0 32 20" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M0 10H30m-9-9 9 9-9 9"/></svg>
+      </button>
+    </section>
+    <svg class="print" viewBox="0 0 610 640" role="img" aria-label="A woodcut of three tangerine cosmos flowers and a butterfly among curling green leaves">
+      <defs>
+        <pattern id="paper" width="17" height="19" patternUnits="userSpaceOnUse">
+          <path d="M2 3h1m8 5h2m-7 8h1" stroke="#faf5e6" opacity=".36"/>
+        </pattern>
+        <g id="blade">
+          <path d="M0 0Q-40-22-34-70T-4-162Q-3-133 13-101C41-46 22-24 0 0"/>
+          <path d="M0 0Q-16-69-5-145M-6-37Q-25-57-29-83M-9-64Q-24-84-22-103M-9-94Q-16-103-15-119M-6-35Q10-52 16-78M-9-66Q4-82 6-99M-9-95L-3-116" fill="none" stroke="#f7e6b5" stroke-width="2"/>
+        </g>
+        <g id="frond">
+          <path d="M0 0Q-6-70 18-154" fill="none" stroke="#215037" stroke-width="4"/>
+          <use href="#blade" transform="translate(0,-16) rotate(-45) scale(0.55)"/><use href="#blade" transform="translate(1,-24) rotate(60) scale(0.51)"/>
+          <use href="#blade" transform="translate(1,-46) rotate(-45) scale(0.49000000000000005)"/><use href="#blade" transform="translate(2,-54) rotate(60) scale(0.45)"/>
+          <use href="#blade" transform="translate(4,-76) rotate(-45) scale(0.43000000000000005)"/><use href="#blade" transform="translate(5,-84) rotate(60) scale(0.39)"/>
+          <use href="#blade" transform="translate(9,-106) rotate(-45) scale(0.37000000000000005)"/><use href="#blade" transform="translate(10,-114) rotate(60) scale(0.33)"/>
+          <use href="#blade" transform="translate(13,-135) rotate(12) scale(.38)"/>
+        </g>
+        <g id="petal">
+          <path d="M-5 3C-14-20-68-68-54-111Q-48-120-38-112L-31-127L-17-122Q-7-146 7-127L24-130L29-115Q53-127 52-101Q62-65 5 2Z" fill="#f56423" stroke="#ffad51" stroke-width="2"/>
+          <path d="M-5-12Q-52-70-48-103Q-30-57-9-46L-31-106L-11-73L-19-112L1-62L11-113L10-69L33-103L19-49L45-90L7-12Z" fill="#e84414"/>
+          <path d="M-18-41L-39-89M-6-54L-14-95M2-68L3-113M7-39L26-85M-15-54L-29-101" stroke="#ffad51" stroke-width="2"/>
+        </g>
+        <g id="cosmos">
+          <use href="#petal" transform="rotate(0) scale(1 1)"/>
+          <use href="#petal" transform="rotate(45) scale(1 0.93)"/>
+          <use href="#petal" transform="rotate(90) scale(1 1.06)"/>
+          <use href="#petal" transform="rotate(135) scale(1 0.92)"/>
+          <use href="#petal" transform="rotate(180) scale(1 1)"/>
+          <use href="#petal" transform="rotate(225) scale(1 0.93)"/>
+          <use href="#petal" transform="rotate(270) scale(1 1.06)"/>
+          <use href="#petal" transform="rotate(315) scale(1 0.92)"/>
+          <circle r="34" fill="#fdb534"/>
+          <circle r="24" fill="#173e29"/>
+          <path transform="rotate(0.0)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(25.7)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(51.4)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(77.1)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(102.9)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(128.6)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(154.3)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(180.0)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(205.7)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(231.4)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(257.1)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(282.9)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(308.6)" d="M-3-17 0-40 3-17" fill="#feb73d"/><path transform="rotate(334.3)" d="M-3-17 0-40 3-17" fill="#feb73d"/>
+          <circle r="12" fill="none" stroke="#ffce62" stroke-width="5" stroke-dasharray="3 5"/>
+        </g>
+        <clipPath id="arch"><path d="M48 599V279a257 257 0 0 1 514 0v320Z"/></clipPath>
+      </defs>
+      <g clip-path="url(#arch)">
+        <path fill="#eadfb5" d="M48 0H562V599H48Z"/>
+        <circle cx="290" cy="300" r="205" fill="#f7edce"/>
+        <g stroke="#153f30" stroke-width="8" fill="none">
+          <path d="M335 633Q396 390 271 157M325 604Q311 408 136 326M339 597Q340 436 473 363M290 612Q240 420 86 444"/>
+          <path d="M350 533Q366 279 507 245M288 598Q249 499 226 149" stroke-width="4"/>
+        </g>
+        <g fill="#54805a">
+          <use href="#frond" transform="translate(336 564) rotate(54) scale(1.55)"/>
+          <use href="#frond" transform="translate(223 394) rotate(-42) scale(1.45)"/>
+          <use href="#frond" transform="translate(342 392) rotate(16) scale(1.12)"/>
+          <use href="#blade" transform="translate(265 599) rotate(-59) scale(1.5)"/>
+        </g>
+        <g fill="#153f30">
+          <use href="#blade" transform="translate(343 598) rotate(-32) scale(1.45)"/>
+          <use href="#blade" transform="translate(339 470) rotate(-21) scale(.84 1.4)"/>
+          <use href="#blade" transform="translate(273 484) rotate(-68) scale(1.22)"/>
+          <use href="#frond" transform="translate(315 622) rotate(-83) scale(1.55)"/>
+          <use href="#frond" transform="translate(360 604) rotate(82) scale(1.45)"/>
+          <use href="#blade" transform="translate(345 600) rotate(32) scale(1.22)"/>
+          <use href="#blade" transform="translate(366 402) rotate(46) scale(1.25)"/>
+        </g>
+        <path fill="url(#paper)" d="M48 0H562V599H48Z"/>
+      </g>
+      <use href="#cosmos" transform="translate(271 164) rotate(15) scale(1.13 1.06)"/>
+      <use href="#cosmos" transform="translate(131 351) rotate(-31) scale(.92 .74)"/>
+      <use href="#cosmos" transform="translate(473 357) rotate(32) scale(.98 .9)"/>
+      <g transform="translate(469 139) rotate(31)" fill="#153f30">
+        <path d="M0 0C-66-81-73-8-30 0C-71 31-22 59 0 8C22 59 71 31 30 0C73-8 66-81 0 0"/>
+        <path d="M-20-36Q0-34 0 0Q0-32 19-38" stroke="#153f30" fill="none" stroke-width="2"/>
+        <path d="M0 0Q-58-46-41-12L0 3Q-35 8-27 24L0 4L27 24Q35 8 0 3L41-12Q58-46 0 0" fill="#ffb545"/>
+      </g>
+      <text x="305" y="631" fill="#153f30" text-anchor="middle" font-family="Georgia,serif" font-size="18" font-style="italic">Fig. 03 &nbsp; · &nbsp; Cosmos sulphureus</text>
+    </svg>
+  </main>
+  <footer>
+    <div><small>Next workshop</small>Saturday, 12 June</div><i aria-hidden="true">✳</i>
+    <div><small>Time</small>10 am – 1 pm</div><i aria-hidden="true">✳</i>
+    <div><small>Location</small>The Garden Room</div><i aria-hidden="true">✳</i>
+    <div><small>Group size</small>Eight makers</div>
+  </footer>
+</div>
+<aside id="visit" popover>
+  <h2>At the garden gate</h2>
+  <p>Follow the orange flags to the Garden Room. We’ll meet at 9:45 for tea before we gather flowers. Wear clothes you can get ink on. We’ll bring the tools, paper and aprons.</p>
+  <button popovertarget="visit" popovertargetaction="hide">Back to the garden</button>
+</aside>
+</body>
+</html>

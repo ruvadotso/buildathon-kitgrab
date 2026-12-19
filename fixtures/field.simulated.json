@@ -1,0 +1,25 @@
+{
+  "origin": "simulation",
+  "id": "f7fe48dcdaef2fd04b8a2daaf3bc0a448ae3fae2efb8896c865be0d87f65215d",
+  "draft": {
+    "palette": {
+      "primary": "#153f30",
+      "on-primary": "#faf5e6",
+      "surface": "#faf5e6",
+      "on-surface": "#153f30",
+      "accent": "#c84216"
+    },
+    "voice": "Use concrete verbs and the names of plants. Invite readers to make something with their hands.",
+    "guidance": "Keep the page warm and light. Reserve forest green for the headline and the booking button."
+  },
+  "review": {
+    "palette": {
+      "primary": "#153f30",
+      "on-primary": "#faf5e6",
+      "surface": "#faf5e6",
+      "on-surface": "#153f30",
+      "accent": "#c84216"
+    },
+    "verification": "Simulated review. Orange is a detail in the illustration. Keep the booking button green."
+  }
+}

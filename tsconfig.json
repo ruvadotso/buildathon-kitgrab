@@ -1,1 +1,14 @@
-{"compilerOptions":{"module":"NodeNext","target":"es2023","lib":["ES2023","DOM","DOM.Iterable"],"allowImportingTsExtensions":true,"strict":true,"noEmit":true,"types":["node"],"skipLibCheck":true,"erasableSyntaxOnly":true},"include":["src","test","eval"]}
+{
+  "compilerOptions": {
+    "module": "NodeNext",
+    "target": "es2023",
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
+    "allowImportingTsExtensions": true,
+    "strict": true,
+    "noEmit": true,
+    "types": ["node"],
+    "skipLibCheck": true,
+    "erasableSyntaxOnly": true
+  },
+  "include": ["src", "test", "eval"]
+}
