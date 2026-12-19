@@ -4,6 +4,7 @@ import { parse } from "yaml";
 import { z } from "zod";
 import sharp from "sharp";
 import { measure, type Measurement } from "./measure.ts";
+import { routes } from "./routes.ts";
 import { ask } from "./nexus.ts";
 import { policy, base, esc } from "./preview.ts";
 import { save } from "./storage.ts";
@@ -97,6 +98,7 @@ export async function check(
         inspection,
         metrics,
         data,
+        routes.inspect,
       )
     : undefined;
   const boxes = supplied ?? result?.boxes ?? [];
@@ -126,10 +128,12 @@ export async function check(
         fixes: z.array(z.string().min(1).max(300)).length(failures.length),
       }),
       metrics,
+      undefined,
+      routes.explain,
     );
     failures.forEach((r, i) => (r.fix = fixes.fixes[i]));
   }
-  const mode = live ? "Nexus Auto + measurements" : "Local measurements";
+  const mode = live ? "Live Nexus + measurements" : "Local measurements";
   const summary =
     failures.length +
     " failed · " +

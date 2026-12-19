@@ -173,6 +173,7 @@ function parse(html: string, url: URL) {
   const meta = new Map<string, string>();
   const sheets = new Set<string>();
   let base: URL | null | undefined;
+  let mark: string | undefined, icon: string | undefined;
   const inline = new Uint8Array(CSS_LIMIT);
   let written = 0;
   const paragraphs: string[] = [];
@@ -268,13 +269,36 @@ function parse(html: string, url: URL) {
     if (tag === "br" && current && current.text.length < 1000)
       current.text += " ";
     if (
-      !/^(meta|link|base|body|h1|p|button|a)$/.test(tag) ||
+      !/^(meta|link|base|body|h1|p|button|a|img)$/.test(tag) ||
       tail.length > 8192
     )
       continue;
     if (tag === "a" && current && /^(h1|p)$/.test(current.tag)) continue;
     const attrs = attributes(tail);
     if (attrs.hidden !== undefined || attrs["aria-hidden"] === "true") continue;
+    if (tag === "img" || tag === "link") {
+      const isMark =
+        tag === "img" &&
+        /logo|wordmark/i.test(
+          [attrs.alt, attrs.class, attrs.id, attrs.src].join(" "),
+        );
+      const isIcon =
+        tag === "link" &&
+        /^(apple-touch-icon|icon|shortcut icon)$/i.test(attrs.rel || "");
+      const path = tag === "img" ? attrs.src : attrs.href;
+      if ((isMark || isIcon) && path && base !== null)
+        try {
+          const ref = target(path, base ?? url);
+          if (ref.origin === url.origin) {
+            ref.search = "";
+            if (isMark) mark ??= ref.href;
+            else icon ??= ref.href;
+          }
+        } catch {
+          /* optional reference */
+        }
+      if (tag === "img") continue;
+    }
     if (tag === "meta") {
       const key = (attrs.property || attrs.name || "").toLowerCase();
       if (
@@ -339,6 +363,7 @@ function parse(html: string, url: URL) {
   );
   return {
     name: clean(name, 90),
+    logo: mark ?? icon,
     headline: clean(headline || meta.get("og:title") || title || name, 180),
     copy: clean(copy || headline || meta.get("og:title") || title, 650),
     cta,
@@ -363,18 +388,32 @@ function color(value = ""): string | undefined {
     const full = hex.length <= 4 ? hex.replace(/./g, "$&$&") : hex;
     if (full.length === 6 || full.endsWith("ff")) return "#" + full.slice(0, 6);
   }
+  const hsl =
+    /^hsla?\(\s*(-?\d{1,5}(?:\.\d+)?)(?:deg)?[,\s]+(\d{1,3}(?:\.\d+)?)%[,\s]+(\d{1,3}(?:\.\d+)?)%\s*(?:[,/]\s*1(?:\.0*)?\s*)?\)/.exec(
+      s,
+    );
+  if (hsl) {
+    const h = ((Number(hsl[1]) % 360) + 360) % 360;
+    const sat = Math.min(1, Number(hsl[2]) / 100);
+    const light = Math.min(1, Number(hsl[3]) / 100);
+    const amplitude = sat * Math.min(light, 1 - light);
+    const channel = (offset: number) => {
+      const k = (offset + h / 30) % 12;
+      return Math.round(
+        255 * (light - amplitude * Math.max(-1, Math.min(k - 3, 9 - k, 1))),
+      );
+    };
+    return toHex([channel(0), channel(8), channel(4)]);
+  }
   const rgb =
     /^rgba?\(\s*(\d{1,3})[,\s]+(\d{1,3})[,\s]+(\d{1,3})\s*(?:[,/]\s*1(?:\.0*)?\s*)?\)/.exec(
       s,
     );
   if (rgb && rgb.slice(1).every((v) => Number(v) <= 255))
-    return (
-      "#" +
-      rgb
-        .slice(1)
-        .map((v) => Number(v).toString(16).padStart(2, "0"))
-        .join("")
-    );
+    return toHex(rgb.slice(1).map(Number));
+}
+function toHex(rgb: number[]) {
+  return "#" + rgb.map((v) => v.toString(16).padStart(2, "0")).join("");
 }
 function luminance(hex: string) {
   const n = parseInt(hex.slice(1), 16);
@@ -430,7 +469,7 @@ function pixels(value: string) {
 
 // Approximate the three roles from simple selectors and inline declarations.
 // Preserve only bounded evidence, never raw CSS or asset URLs.
-function infer(page: Page, css: string) {
+function infer(page: Page, sheets: string[]) {
   const vars = new Map<string, string>();
   const spaces = new Set<number>();
   const swatches = new Map<string, Set<string>>();
@@ -485,7 +524,9 @@ function infer(page: Page, css: string) {
       }
     }
   }
-  css = css.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, "");
+  const css = sheets
+    .map((sheet) => sheet.replace(/\/\*[\s\S]*?(?:\*\/|$)/g, ""))
+    .join("\n");
   let start = 0,
     rules = 0;
   let ranks = [0, 0, 0];
@@ -527,12 +568,14 @@ function infer(page: Page, css: string) {
   declarations(page.heading.style || "", [0, 4, 0]);
   declarations(page.button.style || "", [0, 0, 4]);
   function resolve(value: string) {
+    const hsl = /^hsl\(\s*(var\(.+\))\s*\)$/i.exec(value);
+    if (hsl) value = hsl[1];
     for (let i = 0; i < 6; i++) {
       const ref = /^var\(\s*(--[\w-]+)\s*(?:,\s*(.+))?\)$/.exec(value);
       if (!ref) break;
       value = vars.get(ref[1]) ?? ref[2] ?? "";
     }
-    return value;
+    return hsl ? "hsl(" + value + ")" : value;
   }
   for (const role of roles)
     for (const key of Object.keys(role.style))
@@ -624,9 +667,10 @@ export async function site(raw: string): Promise<Candidates> {
   return {
     url: url.href,
     name: page.name,
+    logo: page.logo,
     headline: page.headline,
     copy: page.copy,
     cta: page.cta,
-    ...infer(page, [...external, page.styles].join("\n")),
+    ...infer(page, [...external, page.styles]),
   };
 }

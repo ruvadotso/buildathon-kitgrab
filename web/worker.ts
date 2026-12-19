@@ -4,6 +4,7 @@ import { routes } from "../src/routes.ts";
 import type { Kit, Candidates } from "../src/types.ts";
 import samples from "./samples.json";
 import replays from "./replays.json";
+import simulation from "../fixtures/field.simulated.json";
 
 type Bindings = { NEXUS_PASS?: string };
 type Replay = { kit: Kit; backend: string; totalMs: number };
@@ -178,7 +179,7 @@ export default {
       }
     } catch {
       return (
-        fallback() ??
+        (!body.local ? fallback() : null) ??
         json(
           {
             error:
@@ -202,6 +203,12 @@ export default {
       }
     }
     if (!body.local && saved) return fallback()!;
+    if (!body.local && sample === "field")
+      return json({
+        kit: { ...c, ...simulation.draft, ...simulation.review },
+        sample,
+        mode: "Simulated replay · Nexus unavailable",
+      });
     return json({
       kit: {
         ...c,

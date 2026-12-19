@@ -292,3 +292,26 @@ test("limits combined inline CSS by byte count without losing later page text", 
   assert.equal(info.palette.surface, "#aabbcc");
   assert.equal(info.headline, "Late headline");
 });
+
+test("understands HSL tokens and ignores transparent fills", async (t) => {
+  intercept(t, () =>
+    html(
+      "<style>:root{--brand: 210 100% 40%; --accent: hsl(30,100%,50%)}body{background: #2220}button{background: hsl(var(--brand));color:white}</style><button>Start today</button>",
+    ),
+  );
+  const { palette } = await site(home);
+  assert.equal(palette.surface, "#ffffff");
+  assert.equal(palette.primary, "#0066cc");
+  assert.equal(palette["on-primary"], "#ffffff");
+  assert.equal(palette.accent, "#ff8000");
+});
+
+test("prefers a logo reference over a favicon and removes URL parameters", async (t) => {
+  const calls = intercept(t, () =>
+    html(
+      '<title>Garden</title><link rel="icon" href="/fav.ico"><img alt="Logo" src="/mark.svg?v=1#id">',
+    ),
+  );
+  assert.equal((await site(home)).logo, home + "mark.svg");
+  assert.equal(calls.length, 1);
+});

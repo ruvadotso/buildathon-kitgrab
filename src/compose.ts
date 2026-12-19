@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { routes } from "./routes.ts";
 import { ask } from "./nexus.ts";
 import type { Candidates, Metric, Kit } from "./types.ts";
 import { readFile } from "node:fs/promises";
@@ -47,7 +48,7 @@ const sentence = z.string().trim().min(4).max(500);
 const draft = z.object({ palette, voice: sentence, guidance: sentence });
 const review = z.object({ palette, verification: sentence });
 const recording = z.object({
-  origin: z.enum(["Nexus Auto", "simulation"]),
+  origin: z.enum(["Nexus Auto", "Nexus", "simulation"]),
   id: z.string(),
   draft,
   review,
@@ -104,6 +105,8 @@ export async function compose(
         JSON.stringify(c),
       draft.refine(grounded),
       metrics,
+      undefined,
+      routes.compose,
     );
     const second = await ask(
       "verify",
@@ -114,14 +117,15 @@ export async function compose(
       review.refine(grounded),
       metrics,
       "data:image/jpeg;base64," + shot.toString("base64"),
+      routes.verify,
     );
-    record = { origin: "Nexus Auto", id, draft: first, review: second };
+    record = { origin: "Nexus", id, draft: first, review: second };
   }
   if (!grounded(record.draft) || !grounded(record.review))
     throw Error("Replay uses unobserved colors");
   return {
     kit: { ...c, ...record.draft, ...record.review },
-    mode: live ? "Nexus Auto" : "Replay · " + record.origin,
+    mode: live ? "Live Nexus" : "Replay · " + record.origin,
     record: {
       ...record,
       capture: c,
