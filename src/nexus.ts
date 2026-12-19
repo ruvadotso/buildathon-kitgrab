@@ -7,9 +7,9 @@ import type { ZodType } from "zod";
 export const ledger = fileURLToPath(
   new URL("../.kitgrab/calls/", import.meta.url),
 );
-export function reserve(dir = ledger) {
+export function reserve(dir = ledger, limit = 200) {
   mkdirSync(dir, { recursive: true, mode: 0o700 });
-  for (let i = 1; i <= 200; i++) {
+  for (let i = 1; i <= limit; i++) {
     const path = join(dir, i + ".json");
     try {
       writeFileSync(
@@ -22,7 +22,7 @@ export function reserve(dir = ledger) {
       if ((e as NodeJS.ErrnoException).code !== "EEXIST") throw e;
     }
   }
-  throw Error("200 inference attempts reserved. No call sent.");
+  throw Error(limit + " inference attempts reserved. No call sent.");
 }
 export function parseReply(raw: string) {
   return JSON.parse(
@@ -46,9 +46,11 @@ export async function ask<T>(
   schema: ZodType<T>,
   metrics: Metric[],
   image?: string,
+  model: string = "auto",
+  attempts = 2,
 ): Promise<T> {
   const key = confirmPass();
-  for (let attempt = 0; attempt < 2; attempt++) {
+  for (let attempt = 0; attempt < attempts; attempt++) {
     const content = [
       {
         type: "text",
@@ -61,7 +63,7 @@ export async function ask<T>(
       ...(image ? [{ type: "image_url", image_url: { url: image } }] : []),
     ];
     const body = JSON.stringify({
-      model: "auto",
+      model,
       max_tokens: 8000,
       stream: true,
       stream_options: { include_usage: true },
@@ -74,7 +76,7 @@ export async function ask<T>(
         { role: "user", content },
       ],
     });
-    const path = reserve(),
+    const path = reserve(ledger, 100),
       started = performance.now();
     const row: Metric = {
       stage,
@@ -143,7 +145,7 @@ export async function ask<T>(
         return result;
       } catch {
         row.status = "invalid output";
-        if (attempt) throw Error();
+        if (attempt + 1 >= attempts) throw Error();
       }
     } catch {
       throw Error(
@@ -156,7 +158,10 @@ export async function ask<T>(
     } finally {
       row.totalMs = elapsed();
       metrics.push(row);
-      writeFileSync(path, JSON.stringify({ at: new Date(), ...row }, null, 2));
+      writeFileSync(
+        path,
+        JSON.stringify({ at: new Date(), requested: model, ...row }, null, 2),
+      );
       console.log(
         stage,
         row.backend,

@@ -1,0 +1,125 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta property="og:site_name" content="Pressroom">
+<title>Pressroom | An independent city weekly</title>
+<style>
+  * { box-sizing: border-box }
+  body { margin: 0; color: #121212; background: #fffdf7; font: 20px/1.4 Georgia, serif }
+  .page { margin: auto; width: min(91%, 1500px); min-height: 100svh; display: grid; grid-template-rows: auto 1fr auto; padding: 18px 0 }
+  header { border-top: 8px solid; border-bottom: 4px double }
+  .masthead, .edition, footer, button { display: flex; align-items: center; justify-content: space-between }
+  .masthead { padding: 12px 0 14px }
+  .name { font: 900 min(9.4vw, 154px)/1 'Arial Black', 'Helvetica Neue', sans-serif; letter-spacing: -.055em; text-transform: uppercase; transform: scaleY(1.18); margin-right: .08em }
+  .masthead i { text-align: center; font: bold italic min(1.55vw, 24px)/1.13 Georgia, serif }
+  .edition, small, figcaption, button { font: bold 14px/1.25 'Courier New', monospace; text-transform: uppercase; letter-spacing: .05em }
+  .edition { border-top: 2px solid; padding: 9px 0 }
+  b, small, h1 span { color: #d62019 }
+  main { display: grid; align-items: center; grid-template-columns: 56% 1fr; gap: 3.5%; margin: 20px 0 }
+  figure { margin: 0 }
+  figure svg { width: 100%; display: block; background: #f5efe0 }
+  figcaption { font-size: 12px; margin-top: 10px }
+  h1 { font: bold min(6.8vw, 110px)/.94 'Times New Roman', serif; letter-spacing: -.065em; margin: 20px 0 24px }
+  p { margin: 0 0 28px; max-width: 465px; line-height: 1.5 }
+  button { background: #d62019; color: #fffdf7; padding: 18px 24px; gap: 32px; border: none; border-radius: 0; font: bold 16px/1.25 'Helvetica Neue', sans-serif; box-shadow: 5px 5px #121212; cursor: pointer }
+  button:hover { transform: translate(2px, 2px); box-shadow: 3px 3px #121212 }
+  footer { padding: 14px 0; border-top: 6px solid; border-bottom: 2px solid }
+  footer div { font: bold min(1.6vw, 26px)/1.12 Georgia, serif; letter-spacing: -.035em; padding: 0 2.5%; border-left: 1px solid }
+  footer div:first-child { padding-left: 0; border: 0 }
+  footer div:last-child { padding-right: 0 }
+  footer small { display: block; margin-bottom: 6px }
+  [popover] { margin: auto; width: min(92vw, 590px); padding: 40px; background: #fffdf7; color: inherit; border: 2px solid; border-top: 8px solid #d62019 }
+  [popover]::backdrop { background: #121212aa }
+  [popover] p { max-width: none }
+  @media (max-width: 950px) {
+    main { grid-template-columns: 1fr; gap: 24px }
+    .edition, small { font-size: 12px }
+    .masthead i, .edition span:last-child { display: none }
+    .name { font-size: 12vw }
+    .masthead svg { width: 12vw; height: auto }
+    h1 { font-size: 14vw }
+    footer { display: grid; gap: 20px }
+    footer div { border: 0; padding: 0; font-size: 22px }
+  }
+</style>
+</head>
+<body>
+<div class="page">
+  <header>
+    <div class="masthead">
+      <svg role="img" aria-label="Pressroom logo" xmlns="http://www.w3.org/2000/svg" width="106" height="106" viewBox="0 0 100 100">
+        <path fill="#d62019" d="M0 0H100V100H0Z"/>
+        <path fill="#fffdf7" fill-rule="evenodd" d="M17 14H61a25 25 0 1 1 0 50H42V87H17ZM42 32V46H58a7 7 0 1 0 0-14Z"/>
+        <path d="M51 72H86M51 84H86" stroke="#fffdf7" stroke-width="6"/>
+      </svg>
+      <div class="name">Pressroom</div>
+      <i>Independent<br>city weekly<br>since 1986</i>
+    </div>
+    <div class="edition"><span>Vol. 40 &nbsp; № 24</span><b>Friday, June 12, 2026</b><span>Print &amp; digital</span></div>
+  </header>
+  <main>
+    <figure>
+      <svg viewBox="0 0 760 496" role="img" aria-label="A red evening sun behind a black city skyline and the last train on the river bridge" fill="#121212">
+        <defs>
+          <pattern id="dots" width="5" height="5" patternUnits="userSpaceOnUse"><circle cx="2" cy="2" r=".85"/></pattern>
+          <pattern id="brick" width="15" height="19" patternUnits="userSpaceOnUse"><path d="M3 4h5v9H3z" fill="#fffdf7"/></pattern>
+          <pattern id="slats" width="11" height="10" patternUnits="userSpaceOnUse"><path d="M2 0v10" stroke="#fffdf7" stroke-width="2"/></pattern>
+          <pattern id="truss" width="75" height="46" patternUnits="userSpaceOnUse"><path d="M0 0 37.5 46 75 0M0 0V46" stroke="#121212" fill="none" stroke-width="8"/></pattern>
+          <g id="car">
+            <rect width="164" height="44" rx="9"/>
+            <path d="M8 6H156M5 36H160M15 43h28m80 0h28" stroke="#fffdf7" stroke-width="2"/>
+            <path d="M10 12h12v16H10Zm19 0h19v16H29Zm24 0h19v16H53Zm24 0h10v22H77Zm13 0h10v22H90Zm15 0h19v16h-19Zm24 0h19v16h-19Z" fill="#fffdf7"/>
+            <path d="M35 28v-8m28 8v-5m50 5v-9m26 9v-7" stroke="#121212" stroke-width="6" stroke-linecap="round"/>
+          </g>
+          <g id="pier"><path d="M0 0H90L72 18 64 130H25L18 18Z"/><path d="M32 20 39 110M26 20 33 110" stroke="#fffdf7" stroke-width="2"/></g>
+        </defs>
+        <rect width="760" height="496" fill="url(#dots)" opacity=".5"/>
+        <circle cx="441" cy="210" r="185" fill="#e52920"/>
+        <circle cx="441" cy="210" r="185" fill="url(#dots)" opacity=".28"/>
+        <path d="M0 97h328l-145 6H0Zm0 13h248l-75 4H0ZM760 120H487l123 6h150Zm0 10H552l83 3h125Z" fill="#fffdf7"/>
+        <path d="M54 307V155H97V133H130V211H208V191H244V167H290V196H315V174H344V209H397V187H421V134H457V159H489V222H532V167H562V141H598V205H650V307Z" fill="url(#dots)"/>
+        <path d="M0 303V117H54V206H86V177H126V96H151V73H166V26H170V73H185V96H204V261H230V219H278V251H293V157H306V125H339V157H353V201H375V243H412V212H449V261H491V195H536V247H560V112H575V95H606V112H620V176H649V64H727V153H760V303Z"/>
+        <path d="M0 132H42V266H0ZM94 190h24v58H94Zm40-73h30v145h-30Zm104 114h33v35h-33Zm64-61h30v89h-30Zm195 36h30v56h-30Zm75-80h30v130h-30Zm89-44h53v176h-53Z" fill="url(#brick)"/>
+        <path d="M173 110H197V261H173ZM341 179H350V253H341ZM618 190H644V266H618Z" fill="url(#slats)"/>
+        <path d="M678 64V14M686 64V33M320 133V88M595 99V47" stroke="#121212" stroke-width="3"/>
+        <path d="M0 268H760V341H0Z" fill="#fffdf7"/>
+        <g transform="translate(-42 274)">
+          <use href="#car" x="0"/><use href="#car" x="168"/><use href="#car" x="336"/><use href="#car" x="504"/><use href="#car" x="672"/>
+        </g>
+        <path d="M0 320H760V335H0ZM0 378H760V389H0Z"/>
+        <path d="M0 332H760V380H0Z" fill="url(#truss)"/>
+        <path d="M0 390H760V496H0Z" fill="#e52920"/>
+        <path d="M0 390H760V496H0Z" fill="url(#dots)"/>
+        <path d="M0 399H269L44 406 173 414 0 418ZM760 401H531L648 407 497 410 760 417ZM0 441H302L94 450 347 457 0 464ZM760 426H432L652 434 550 438 760 444ZM760 468H320L560 475 430 481 760 486ZM0 478H283L40 485 165 492H0Z"/>
+        <path d="M189 422H525L302 429ZM301 448H575L463 452ZM419 407H263L380 404ZM518 460H270L403 464Z" fill="#fffdf7"/>
+        <use href="#pier" x="94" y="386"/><use href="#pier" x="589" y="386"/>
+        <path d="M374 78q16-4 23 5 4-17 24-18-19 7-22 25-11-10-25-12M451 103q11-3 20 4 2-11 18-14-14 8-16 20-8-8-22-10M330 62q8-1 14 4 1-8 13-10-9 5-12 15-6-6-15-9"/>
+      </svg>
+      <figcaption>Fig. 01 &nbsp; / &nbsp; The last train across Eastbank Bridge</figcaption>
+    </figure>
+    <section>
+      <small>Cover story &nbsp; / &nbsp; Transit</small>
+      <h1>Who owns<br> the night<span>?</span></h1>
+      <p>The last train leaves at midnight. For thousands of shift workers, the journey home has barely begun. We rode the Eastbank line for seven nights to find out who gets left behind.</p>
+      <button popovertarget="story">Read the cover story
+        <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" aria-hidden="true"><path d="M3 21 21 3M4 3H21V20"/></svg>
+      </button>
+    </section>
+  </main>
+  <footer>
+    <div><small>Housing &nbsp; / &nbsp; P. 06</small>Inside the rent board’s busiest week</div>
+    <div><small>Culture &nbsp; / &nbsp; P. 12</small>The cinema that runs on volunteers</div>
+    <div><small>Sport &nbsp; / &nbsp; P. 18</small>Sunday league finds a home</div>
+  </footer>
+</div>
+<article popover id="story">
+  <small>Transit &nbsp; / &nbsp; Eastbank</small>
+  <h2>Who owns the night?</h2>
+  <p>At 11:58, the cleaners on the last Eastbank train change out of their uniforms. On the bridge below, a second crew walks the other way. Their shift ended two minutes too late.</p>
+  <p>For seven nights we counted the people who reached the gate after it closed. On the quietest night, 43 turned back. On Friday there were 112. The city’s ridership survey counts only people who board.</p>
+  <button popovertarget="story" popovertargetaction="hide">Back to the front page</button>
+</article>
+</body>
+</html>

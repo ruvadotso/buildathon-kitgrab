@@ -6,3 +6,8 @@ out/
 *.log
 *.jsonl
 coverage/
+
+.cloudflare/
+.wrangler/
+dist/
+.dev.vars*

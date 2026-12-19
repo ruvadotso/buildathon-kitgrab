@@ -1,0 +1,152 @@
+{
+  "field": {
+    "name": "Fieldwork",
+    "url": "demo:field",
+    "logo": "inline SVG: html:nth-child(1) > body:nth-child(2) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > svg:nth-child(1)",
+    "headline": "Print with wildflowers.",
+    "cta": "Plan your visit",
+    "copy": "",
+    "spacing": [
+      6,
+      12,
+      18,
+      20,
+      24,
+      26,
+      28,
+      32
+    ],
+    "radius": 48,
+    "typography": {
+      "headline": {
+        "fontFamily": "Times New Roman",
+        "fontSize": "125.28px",
+        "fontWeight": 400,
+        "lineHeight": "117.763px"
+      },
+      "body": {
+        "fontFamily": "Avenir Next",
+        "fontSize": "20px",
+        "fontWeight": 400,
+        "lineHeight": "31px"
+      },
+      "label": {
+        "fontFamily": "Avenir Next",
+        "fontSize": "17px",
+        "fontWeight": 600,
+        "lineHeight": "25.5px"
+      }
+    },
+    "colors": [],
+    "palette": {
+      "primary": "#153f30",
+      "on-primary": "#faf5e6",
+      "surface": "#faf5e6",
+      "on-surface": "#153f30",
+      "accent": "#c84216"
+    },
+    "voice": "Follow the headline rhythm and keep actions concise.",
+    "guidance": "Use the primary fill for actions. Reserve the accent for details.",
+    "verification": "Extracted from the bundled page in Chrome."
+  },
+  "press": {
+    "name": "Pressroom",
+    "url": "demo:press",
+    "logo": "inline SVG: html:nth-child(1) > body:nth-child(2) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > svg:nth-child(1)",
+    "headline": "Who owns the night?",
+    "cta": "READ THE COVER STORY",
+    "copy": "",
+    "spacing": [
+      6,
+      9,
+      14,
+      18,
+      20,
+      24,
+      32,
+      33
+    ],
+    "radius": 0,
+    "typography": {
+      "headline": {
+        "fontFamily": "Times New Roman",
+        "fontSize": "97.92px",
+        "fontWeight": 700,
+        "lineHeight": "92.0448px"
+      },
+      "body": {
+        "fontFamily": "Georgia",
+        "fontSize": "20px",
+        "fontWeight": 400,
+        "lineHeight": "30px"
+      },
+      "label": {
+        "fontFamily": "Helvetica Neue",
+        "fontSize": "16px",
+        "fontWeight": 700,
+        "lineHeight": "20px"
+      }
+    },
+    "colors": [],
+    "palette": {
+      "primary": "#d62019",
+      "on-primary": "#fffdf7",
+      "surface": "#fffdf7",
+      "on-surface": "#121212",
+      "accent": "#121212"
+    },
+    "voice": "Follow the headline rhythm and keep actions concise.",
+    "guidance": "Use the primary fill for actions. Reserve the accent for details.",
+    "verification": "Extracted from the bundled page in Chrome."
+  },
+  "orbit": {
+    "name": "Orbit",
+    "url": "demo:orbit",
+    "logo": "inline SVG: html:nth-child(1) > body:nth-child(2) > div:nth-child(1) > header:nth-child(1) > div:nth-child(1) > svg:nth-child(1)",
+    "headline": "Sound in motion.",
+    "cta": "Explore the presets",
+    "copy": "",
+    "spacing": [
+      10,
+      12,
+      14,
+      16,
+      18,
+      20,
+      24,
+      28
+    ],
+    "radius": 8,
+    "typography": {
+      "headline": {
+        "fontFamily": "Helvetica Neue",
+        "fontSize": "113.76px",
+        "fontWeight": 700,
+        "lineHeight": "103.522px"
+      },
+      "body": {
+        "fontFamily": "Helvetica Neue",
+        "fontSize": "21px",
+        "fontWeight": 400,
+        "lineHeight": "31.5px"
+      },
+      "label": {
+        "fontFamily": "Helvetica Neue",
+        "fontSize": "18px",
+        "fontWeight": 700,
+        "lineHeight": "25.2px"
+      }
+    },
+    "colors": [],
+    "palette": {
+      "primary": "#d1ff57",
+      "on-primary": "#100d1a",
+      "surface": "#100d1a",
+      "on-surface": "#d0c9df",
+      "accent": "#ae8cff"
+    },
+    "voice": "Follow the headline rhythm and keep actions concise.",
+    "guidance": "Use the primary fill for actions. Reserve the accent for details.",
+    "verification": "Extracted from the bundled page in Chrome."
+  }
+}

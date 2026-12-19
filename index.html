@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>kitgrab · Brand kits for design agents</title>
+    <meta
+      name="description"
+      content="Turn a website into DESIGN.md and check your next campaign against it."
+    />
+    <link rel="stylesheet" href="/web/style.css" />
+  </head>
+  <body>
+    <header>
+      <b><i></i>kitgrab</b>
+      <nav>
+        <a
+          href="https://github.com/ruvadotso/buildathon-kitgrab"
+          target="_blank"
+          rel="noopener"
+          >GitHub ↗</a
+        ><a href="#review">Check a design ↓</a>
+      </nav>
+    </header>
+    <main>
+      <section class="intro">
+        <div>
+          <small>01 / Website to DESIGN.md</small>
+          <h1>Grab a brand kit<span>.</span></h1>
+          <p>Give your design agent the colors, type and voice of a website.</p>
+        </div>
+        <div>
+          <form id="grab">
+            <input
+              type="text"
+              aria-label="Website URL"
+              placeholder="https://example.com"
+              maxlength="1600"
+              required
+            /><button>Grab kit ↗</button>
+          </form>
+          <div id="samples">
+            Try <button data-site="field">Fieldwork</button
+            ><button data-site="press">Pressroom</button
+            ><button data-site="orbit">Orbit</button>
+          </div>
+          <label
+            ><input type="checkbox" id="live" checked /> Use Fireworks Nexus for
+            voice and guidance</label
+          >
+          <p class="micro">
+            Public pages only. Nexus receives page text and styles when
+            available.
+          </p>
+        </div>
+      </section>
+      <p role="status" id="notice"></p>
+      <section class="kit">
+        <div class="bar">
+          <div>
+            <small id="mode"></small>
+            <h2 id="name"></h2>
+          </div>
+          <div class="actions">
+            <button id="copy">Copy markdown</button
+            ><a id="download" class="solid" download="DESIGN.md">↓ DESIGN.md</a>
+          </div>
+        </div>
+        <div class="pair">
+          <div id="source">
+            <img alt="Original sample website" id="shot" />
+            <div hidden id="textSource">
+              <small>Source text</small>
+              <p></p>
+            </div>
+          </div>
+          <div id="proof"><i></i><strong></strong><span></span></div>
+        </div>
+        <div class="palette"></div>
+        <div class="pair details">
+          <div>
+            <small>Type scale</small>
+            <div id="type"></div>
+            <small>Spacing · px</small>
+            <p id="spacing"></p>
+          </div>
+          <div>
+            <small>Voice and usage</small>
+            <p id="voice"></p>
+            <p id="guide"></p>
+            <p id="verify"></p>
+          </div>
+        </div>
+        <details>
+          <summary>Read DESIGN.md</summary>
+          <pre></pre>
+        </details>
+      </section>
+      <section id="review">
+        <small>02 / onbrand-check</small>
+        <h2>Does it match?</h2>
+        <p>
+          Compare an image with the current kit. The image stays in your
+          browser.
+        </p>
+        <div class="actions">
+          <label class="solid" tabindex="0" for="image">Choose image</label
+          ><input
+            type="file"
+            id="image"
+            hidden
+            accept="image/png,image/webp,image/jpeg"
+          /><button data-poster="fault">Try faulty poster</button
+          ><button data-poster="clean">Try corrected poster</button>
+        </div>
+        <p class="micro">
+          Poster examples use Fieldwork. Select a text region on your image to
+          estimate contrast.
+        </p>
+        <div id="result" class="pair" hidden>
+          <div>
+            <figure>
+              <img alt="Design under review" draggable="false" id="poster" />
+              <div id="box" hidden></div>
+            </figure>
+          </div>
+          <div id="rows" aria-live="polite"></div>
+        </div>
+      </section>
+    </main>
+    <footer>
+      kitgrab / MIT
+      <a href="https://github.com/ruvadotso/buildathon-kitgrab#check-a-design"
+        >How the checks work ↗</a
+      >
+    </footer>
+    <script type="module" src="/web/src/app.ts"></script>
+  </body>
+</html>

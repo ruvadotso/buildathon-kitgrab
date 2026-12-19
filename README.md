@@ -4,6 +4,14 @@ A design team can give a coding agent a URL, hand off a **DESIGN.md** brand kit,
 
 ![Fieldwork page and its extracted brand specimen](examples/field/preview.png)
 
+## [Try the live app](https://kitgrab.getstarted.workers.dev)
+
+Paste a public HTTPS homepage or select one of the original examples. Grab the kit and download DESIGN.md. In **Check a design**, compare the faulty and corrected posters, or choose your own image and drag over text to estimate contrast. Images for these three checks stay in your browser.
+
+The Worker samples HTML and up to two same-origin stylesheets. It estimates styles without running page JavaScript. Complex sites may need the Chrome CLI below. The three bundled examples use real Chrome captures. When Nexus is enabled and available it receives page evidence for writing guidance. A recorded result is marked as such. Otherwise extraction continues with styles alone. The browser builds the file with the CLI writer. Use the CLI linter command below for independent validation.
+
+For development use `npm run dev` or `npm run build` with the Cloudflare CLI. The Worker accepts an optional `NEXUS_PASS` secret, never a client-side key. A SQLite-backed Durable Object reserves each inference before dispatch. The public demo stops requesting inference at 23:59 UTC on December 23, 2026.
+
 ## Try it locally
 
 Use a patched Node.js 22.24+, 24.24+ or 26.15.1+ and npm. Chrome with a working browser sandbox is sufficient. If Chrome is absent, run `npx playwright install chromium` after installing packages.
@@ -43,7 +51,7 @@ node bin/onbrand-check.js out/posters/fault-5.png --brand out/live/DESIGN.md --l
 
 - The [Chat Completions endpoint](https://docs.fireworks.ai/nexus/apis-and-sdks) receives `model: auto`, `max_tokens: 8000`, streaming and usage reporting. No extra provider credentials are forwarded. Check account-level provider connections before selecting the competition model category.
 - Each stage gets 90 seconds and one retry only for empty or schema-invalid completed output. Network, quota and HTTP failures stop the run. Two stages cost at most four attempts. The onbrand-check explanation runs only when a check fails.
-- A per-checkout ledger in `.kitgrab/calls/` reserves each attempt before sending, including retries. It caps this checkout at 200 attempts. Keep the ledger intact and use one checkout. Each entry records stage, backend returned by Auto, first content or reasoning delta time, total milliseconds, available token counts and status. Interrupted reservations count. No prompts, images or keys enter this ledger.
+- A per-checkout ledger in `.kitgrab/calls/` reserves each attempt before sending, including retries. It caps this checkout at 100 attempts. The public Worker has a separate 100-attempt limit for a combined maximum of 200. Keep the ledger intact and use one checkout. Each entry records stage, backend returned by Auto, first content or reasoning delta time, total milliseconds, available token counts and status. Interrupted reservations count. No prompts, images or keys enter this ledger.
 - Successful live extraction saves model outputs, captured text, tokens and screenshot in `recording.json`. Treat the recording as sensitive. Use `saved --replay` to work entirely offline from that file. Passing a URL or demo name instead recaptures the page and checks the source fingerprint. Both label replay and make zero model calls. `npm run replay` uses an explicitly **simulated** Fieldwork response for testing. It is unsuitable as evidence of Nexus usage.
 
 ## Check a design
