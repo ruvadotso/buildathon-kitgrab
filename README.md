@@ -40,7 +40,7 @@ Use a separate output directory for each run. Existing files with matching names
 
 ## Fireworks Nexus configuration
 
-**Local mode is the default.** A live run requires a confirmed Nexus Pass API key injected into the process as `FIREWORKS_NEXUS_BUILDATHON_KEY`. Verify its source and allowance in the Nexus account first. A platform key can result in separate charges. The models list alone cannot confirm billing. Only after verification, set `KITGRAB_CONFIRMED_NEXUS_PASS=yes` in that process. This flag is operator confirmation. It cannot discover a plan.
+**Local mode is the default.** A live run requires a Nexus API key (created in Nexus under Settings, API Keys) injected into the process as `FIREWORKS_NEXUS_BUILDATHON_KEY`. A Fireworks platform key can bill a separate account, and the models list alone cannot tell the two apart. Create the key in Nexus, then set `KITGRAB_CONFIRMED_NEXUS_PASS=yes` in that process. This flag is operator confirmation. It cannot discover a plan.
 
 ~~~sh
 # With both environment variables already injected by your secret manager
@@ -53,6 +53,22 @@ node bin/onbrand-check.js out/posters/fault-5.png --brand out/live/DESIGN.md --l
 - Each stage gets 90 seconds and one retry only for empty or schema-invalid completed output. Network, quota and HTTP failures stop the run. Two stages cost at most four attempts. The onbrand-check explanation runs only when a check fails.
 - A per-checkout ledger in `.kitgrab/calls/` reserves each attempt before sending, including retries. It caps this checkout at 100 attempts. The public Worker has a separate 100-attempt limit for a combined maximum of 200. Keep the ledger intact and use one checkout. Each entry records stage, backend returned by Auto, first content or reasoning delta time, total milliseconds, available token counts and status. Interrupted reservations count. No prompts, images or keys enter this ledger.
 - Successful live extraction saves model outputs, captured text, tokens and screenshot in `recording.json`. Treat the recording as sensitive. Use `saved --replay` to work entirely offline from that file. Passing a URL or demo name instead recaptures the page and checks the source fingerprint. Both label replay and make zero model calls. `npm run replay` uses an explicitly **simulated** Fieldwork response for testing. It is unsuitable as evidence of Nexus usage.
+
+## Measured Nexus results
+
+December 20, 2026, Nexus Pass key, `model: auto`, streaming. The `backend` column is the model Auto reported for each call.
+
+| Step | Backend | First content | Total |
+| --- | --- | ---: | ---: |
+| Fieldwork palette and guidance | glm-5p3-flash | 727 ms | 1,815 ms |
+| Fieldwork screenshot check | deepseek-v4p1-flash-1214-ultrafast | 869 ms | 1,600 ms |
+| Pressroom palette and guidance | deepseek-v4p1-flash-1214-ultrafast | 651 ms | 1,000 ms |
+| Pressroom screenshot check | deepseek-v4p1-flash-1214-ultrafast | 808 ms | 3,399 ms |
+| Orbit palette and guidance | deepseek-v4p1-flash-1214-ultrafast | 585 ms | 1,063 ms |
+| Orbit screenshot check | deepseek-v4p1-flash-1214-ultrafast | 784 ms | 1,727 ms |
+| Poster vision review | deepseek-v4p1-flash-1214-ultrafast | 719 ms | 5,736 ms |
+
+Auto picks the backend, so timings vary between runs. Naming a model directly (DeepSeek V4.1 Flash 1214, Kimi K3.1 Pro or GLM 5.3) returned HTTP 403 on this plan, so every step uses Auto. The comparison harness is `eval/compare.ts`. On two sites with the same capture, Auto scored 5/5, 5/5, 3/5 and 5/5 on a role-assignment check (primary and surface match the measured page, both text pairs reach 4.5:1). That is four runs and not a benchmark.
 
 ## Check a design
 
@@ -94,6 +110,6 @@ Playwright drives the browser, ipaddr.js classifies addresses, Zod validates res
 
 ## Buildathon disclosure
 
-Started December 19, 2026 for the Fireworks Ultra-fast Buildathon, Startup track. The extractor, writer, preview, Nexus integration, checker, original samples and tests were created during the event. The project uses the existing open DESIGN.md specification and the dependencies above. No prior product code was imported. OpenAI Codex and coding helpers wrote most of the code, examples, tests and documentation. Live Nexus verification is pending. The bundled simulation is a test input.
+Started December 19, 2026 for the Fireworks Ultra-fast Buildathon, Startup track. The extractor, writer, preview, Nexus integration, checker, original samples and tests were created during the event. The project uses the existing open DESIGN.md specification and the dependencies above. No prior product code was imported. OpenAI Codex and coding helpers wrote most of the code, examples, tests and documentation. Nexus Auto ran the extraction and poster review steps in the table above. One coding pass went through Pi: Pi was pointed at a local relay that forwarded a single code-review prompt to Nexus Auto (glm-5p3). It suggested a contrast check on verified palettes, which was added and tested in `src/compose.ts`. The coding agent for the rest of the build was Codex. The bundled `fixtures/field.simulated.json` is a test input and not Nexus output.
 
 [MIT license](LICENSE) · Better Learning Private Limited
