@@ -27,6 +27,24 @@ test("saved replay reproduces a kit offline and rejects a modified image", async
     await readFile(join(copy, "DESIGN.md")),
   );
   const record = JSON.parse(await readFile(path, "utf8"));
+  const original = record.review.palette;
+  const bad = {
+    primary: "#1a1a2e",
+    "on-primary": "#20203a",
+    surface: "#0f0f1a",
+    "on-surface": "#141420",
+    accent: "#e0e0ff",
+  };
+  record.capture.colors.push(
+    ...Object.values(bad).map((hex) => ({ hex, area: 1, uses: [] })),
+  );
+  record.review.palette = bad;
+  await writeFile(path, JSON.stringify(record));
+  await assert.rejects(
+    main(["saved", "--replay", path, "-o", copy]),
+    /Unreadable palette/,
+  );
+  record.review.palette = original;
   record.jpeg = "YWJj";
   await writeFile(path, JSON.stringify(record));
   await assert.rejects(restore(path), /mismatched screenshot/);

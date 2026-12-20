@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { routes } from "./routes.ts";
+import { contrast } from "./measure.ts";
 import { ask } from "./nexus.ts";
 import type { Candidates, Metric, Kit } from "./types.ts";
 import { readFile } from "node:fs/promises";
@@ -43,6 +44,13 @@ export async function restore(path: string) {
   )
     throw Error("Missing or mismatched screenshot.");
   return { candidates, shot };
+}
+// A color can occur on the page but be unreadable in its proposed role.
+export function readable(p: z.infer<typeof palette>) {
+  return (
+    contrast(p.primary, p["on-primary"]) >= 4.5 &&
+    contrast(p.surface, p["on-surface"]) >= 4.5
+  );
 }
 const sentence = z.string().trim().min(4).max(500);
 const draft = z.object({ palette, voice: sentence, guidance: sentence });
@@ -110,7 +118,7 @@ export async function compose(
     );
     const second = await ask(
       "verify",
-      'Check this proposed palette against the screenshot. Correct role assignments using only supplied colors or black and white. Return {"palette":' +
+      'Check this proposed palette against the screenshot. Correct role assignments using only supplied colors or black and white. Both text pairs must reach 4.5:1 contrast. Return {"palette":' +
         JSON.stringify(first.palette) +
         ',"verification":"one sentence on what changed or matched"}. Evidence: ' +
         JSON.stringify([...allowed]),
@@ -123,6 +131,10 @@ export async function compose(
   }
   if (!grounded(record.draft) || !grounded(record.review))
     throw Error("Replay uses unobserved colors");
+  if (!readable(record.review.palette))
+    throw Error(
+      "Unreadable palette. The verified text must reach 4.5:1 contrast on both the action and surface.",
+    );
   return {
     kit: { ...c, ...record.draft, ...record.review },
     mode: live ? "Live Nexus" : "Replay · " + record.origin,
