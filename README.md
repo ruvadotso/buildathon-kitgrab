@@ -108,7 +108,7 @@ Use trusted public URLs you may inspect. The CLI rejects non-web schemes, URL cr
 
 Playwright drives the browser, ipaddr.js classifies addresses, Zod validates responses, YAML encodes tokens, @google/design.md checks the format, and Sharp processes images. Node fetch handles streaming. Exact versions are pinned in package-lock.json.
 
-## Buildathon disclosure
+## Buildathon and AI assistance disclosure
 
 Started December 19, 2026 for the Fireworks Ultra-fast Buildathon, Startup track. The extractor, writer, preview, Nexus integration, checker, original samples and tests were created during the event. The project uses the existing open DESIGN.md specification and the dependencies above. No prior product code was imported. OpenAI Codex and coding helpers wrote most of the code, examples, tests and documentation. Nexus Auto ran the extraction and poster review steps in the table above. One coding pass went through Pi: Pi was pointed at a local relay that forwarded a single code-review prompt to Nexus Auto (glm-5p3). It suggested a contrast check on verified palettes, which was added and tested in `src/compose.ts`. The coding agent for the rest of the build was Codex. The bundled `fixtures/field.simulated.json` is a test input and not Nexus output.
 
